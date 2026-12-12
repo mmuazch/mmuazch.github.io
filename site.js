@@ -29,3 +29,14 @@
     });
   }
 })();
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.ichip')), out=document.getElementById('iout'), P=window.MMC_PRODUCTS||{};
+  if(!chips.length||!out)return;
+  function show(c){
+    chips.forEach(function(x){x.classList.toggle('on',x===c);x.setAttribute('aria-pressed',x===c)});
+    var names=c.dataset.p.split(', ');
+    out.innerHTML='<h3>For '+c.textContent.toLowerCase()+'</h3>'+names.map(function(n){var p=P[n]||{};return '<a href="#'+(p.a||'')+'"><b>'+n+'</b><span>'+(p.d||'')+'</span></a>'}).join('');
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){show(c)})});
+  show(chips[0]);
+})();
